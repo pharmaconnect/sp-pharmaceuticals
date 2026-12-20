@@ -29,5 +29,3 @@ function render(){const q=$('search').value.trim().toLowerCase();const filter=$(
 $('search').addEventListener('input',render);$('availability').addEventListener('change',render);render();
 const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};
 $('download').addEventListener('click',()=>{const lines=[cols.map(x=>csvCell(x[1])).join(','),...stock.map(r=>cols.map(([k])=>csvCell(value(r,k))).join(','))];const href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=href;a.download='sp-pharmaceuticals-stock-'+(data.lastUpdated||'pending')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(href),1000)});
-$('print').addEventListener('click',()=>window.print());
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('siteUrl').href);set('copyMessage','Website URL copied.')}catch{set('copyMessage','Copy the website URL shown above.')}});
