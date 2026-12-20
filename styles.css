@@ -196,3 +196,28 @@ footer{padding:19px 0}
  .page-jump{gap:4px}
  #pageSize,#pageNumber{min-width:45px;padding-inline:5px}
 }
+
+/* Small-screen intrinsic sizing: prevent controls and long field values from widening the page. */
+.hero-main,.hero-grid>* ,.profile>div,.heading>div,.stock-top>div,.stock-card,.contact-card,.content{min-width:0}
+.contact-card .email,.contact-card .contact-value,.profile b{max-width:100%;overflow-wrap:anywhere}
+.quick-contact .contact-action{min-width:0}
+.contact-primary .action-number{font-size:clamp(10px,2.7vw,12px);white-space:normal;overflow-wrap:anywhere}
+@media(max-width:720px){
+ .stock-top{flex-wrap:wrap;gap:7px}
+ .stock-top .btn{max-width:100%;white-space:normal}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat span,.column-picker summary,.stock-page-count label{overflow-wrap:anywhere}
+ .stock-foot,.stock-page-count,#pagination{min-width:0}
+ .column-picker{position:static;min-width:0}
+ .filters{position:relative}
+ .column-options{left:12px;right:12px;top:100%;width:auto;max-width:none}
+ .licence-grid b{overflow-wrap:anywhere}
+ .profile>div:last-child{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .quick-contact .contact-action{font-size:12px;padding-inline:6px;gap:4px}
+ .contact-primary{grid-template-columns:16px minmax(0,1fr);column-gap:4px}
+ .contact-action svg{width:16px;height:16px;flex-basis:16px}
+ .stock-page-count{gap:5px}
+ .heading .pill{white-space:normal}
+}
