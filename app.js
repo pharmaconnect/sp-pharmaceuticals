@@ -19,8 +19,8 @@ function applyLanguage(){
  $('holder').textContent=data.licenceHolder||t('Pending information');$('pharmacistName').textContent=data.pharmacist.name||t('Pending information');$('registration').textContent=data.pharmacist.registration||t('Pending information');$('hours').textContent=t(data.hours||'24 hours');
  const img=$('photo').querySelector('img');if(img)img.alt=t('Registered pharmacist photograph');
  if(hospital)set('priceInfo',t('Hospital/in-patient pharmacy: manufacturer, brand, generic name, PTR and PTC are published with stock.'));
- if(stockDate){const formatted=new Intl.DateTimeFormat(lang==='hi'?'hi-IN':'en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(stockDate);set('lastUpdated',formatted);set('quickStock',formatted);set('stockStatus',t(stockFresh?'Published':'Review due'))}
- else{set('lastUpdated',t('Not yet published'));set('quickStock',t('Update pending'));set('stockStatus',t('Update pending'))}
+ if(stockDate){const formatted=new Intl.DateTimeFormat(lang==='hi'?'hi-IN':'en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(stockDate);set('lastUpdated',formatted);set('stockStatus',t(stockFresh?'Published':'Review due'))}
+ else{set('lastUpdated',t('Not yet published'));set('stockStatus',t('Update pending'))}
  for(const label of $('columnOptions').querySelectorAll('label')){const column=cols.find(c=>c.key===label.dataset.key);if(column)label.lastChild.nodeValue=columnLabel(column)}
  render();
 }
