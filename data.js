@@ -3,7 +3,7 @@
 // No illustrative stock is displayed; publish verified inventory via medicine-stock.xlsx.
 window.PHARMACY_DATA = {
   licenceHolder: null,
-  pharmacist: { name: null, registration: null, photo: null },
+  pharmacist: { name: "Shivpratap", registration: null, photo: null },
   phone: "9988331445", email: "shivpratap.sp2@gmail.com", hours: "24 × 7 (Open 24 hours)", pharmacyType: null,
   lastUpdated: null,
   stock: [],
