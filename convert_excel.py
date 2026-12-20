@@ -122,7 +122,9 @@ def read_stock(source, hospital=False):
 
 def main():
     source_js = (ROOT / "data.js").read_text(encoding="utf-8")
-    hospital = bool(re.search(r"""pharmacyType\s*:\s*["']hospital["']""", source_js))
+    # Ignore explanatory comment lines when checking the pharmacy type.
+    config_js = "\n".join(line for line in source_js.splitlines() if not line.lstrip().startswith("//"))
+    hospital = bool(re.search(r"""pharmacyType\s*:\s*["']hospital["']""", config_js))
     updated, records, columns = read_stock(ROOT / "medicine-stock.xlsx", hospital)
     target = ROOT / "dist"
     if target.exists():
