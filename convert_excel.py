@@ -1,5 +1,6 @@
 """Validate the public inventory workbook and build the GitHub Pages site."""
 import json
+import hashlib
 import math
 import re
 import shutil
@@ -116,6 +117,17 @@ def main():
             out.write("\n// Generated from verified medicine-stock.xlsx by GitHub Actions.\n")
             out.write("window.PHARMACY_DATA.stock = " + json.dumps(records, ensure_ascii=True, allow_nan=False) + ";\n")
             out.write("window.PHARMACY_DATA.lastUpdated = " + json.dumps(updated) + ";\n")
+    # Content-addressed assets prevent browsers from using obsolete inventory.
+    # The public index URL and static QR image remain unchanged.
+    index = target / "index.html"
+    html = index.read_text(encoding="utf-8")
+    for name in ("data.js", "app.js", "styles.css"):
+        asset = target / name
+        digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:16]
+        versioned = f"{asset.stem}.{digest}{asset.suffix}"
+        shutil.copy2(asset, target / versioned)
+        html = html.replace(f'"{name}"', f'"{versioned}"')
+    index.write_text(html, encoding="utf-8")
     print(f"Validated {len(records)} records; verification date: {updated or 'pending'}. Site built in dist/.")
 
 
