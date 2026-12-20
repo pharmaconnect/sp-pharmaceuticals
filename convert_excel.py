@@ -49,38 +49,58 @@ def read_stock(source, hospital=False):
             fail("Stock Details!C6: enter Pending or Publish.")
         if stock.max_row and stock.max_row > 20005:
             fail("Workbook exceeds 20,000 stock records.")
-        header = tuple(cell_value(c) for c in next(stock.iter_rows(min_row=5, max_row=5, min_col=2, max_col=10)))
-        if header != HEADERS:
-            fail("Stock row 5: keep the original column headers and order.")
+        if stock.max_column and stock.max_column > 40:
+            fail("Workbook exceeds the maximum 40 columns.")
+        known = dict(zip(HEADERS, KEYS))
+        aliases = {"Medicine name": "name", "Brand": "name", "Medicine": "name",
+                   "PTR": "ptr", "PTC": "ptc"}
+        known.update(aliases)
+        header_cells = next(stock.iter_rows(min_row=5, max_row=5, min_col=2))
+        columns = []
+        seen = set()
+        for i, cell in enumerate(header_cells):
+            label = cell_value(cell)
+            if empty(label):
+                continue
+            if not isinstance(label, str) or label not in known:
+                fail(f"Stock row 5: unsupported public column {label!r}. Use original template headings.")
+            key = known[label]
+            if key in seen:
+                fail(f"Stock row 5: duplicate column {label!r}.")
+            seen.add(key)
+            columns.append((i, key, label))
+        required = {"name"} | ({"generic", "manufacturer", "ptr", "ptc"} if hospital else set())
+        if mode == "publish" and not required <= seen:
+            fail("Missing required columns: " + ", ".join(sorted(required - seen)))
         records = []
-        for row_no, cells in enumerate(stock.iter_rows(min_row=6, min_col=2, max_col=10), 6):
+        populated = set()
+        for row_no, cells in enumerate(stock.iter_rows(min_row=6, min_col=2), 6):
             values = [cell_value(c) for c in cells]
             if all(empty(v) for v in values):
                 continue
-            record = dict(zip(KEYS, values))
-            for key in ("name", "generic", "manufacturer", "form", "unit"):
-                v = record[key]
-                if not isinstance(v, str) or not v:
-                    fail(f"Stock row {row_no}: {key} is required.")
-            if not empty(record["strength"]) and not isinstance(record["strength"], str):
-                fail(f"Stock row {row_no}: strength must be text, e.g. 500 mg.")
-            record["strength"] = record["strength"] or None
-            record["quantity"] = number(record["quantity"], f"Stock row {row_no} quantity")
-            for key in ("ptr", "ptc"):
-                value = record[key]
+            used = {i for i, _, _ in columns}
+            if any(not empty(v) and i not in used for i, v in enumerate(values)):
+                fail(f"Stock row {row_no}: data beneath an empty header.")
+            record = {}
+            for i, key, label in columns:
+                value = values[i] if i < len(values) else None
                 if empty(value):
-                    if hospital:
-                        fail(f"Stock row {row_no}: {key.upper()} required for hospital pharmacy.")
-                    record[key] = None
-                else:
-                    record[key] = number(value, f"Stock row {row_no} {key.upper()}")
+                    if key in required:
+                        fail(f"Stock row {row_no}: {label} is required.")
+                    continue
+                if key in ("quantity", "ptr", "ptc"):
+                    value = number(value, f"Stock row {row_no}: {label}")
+                elif not isinstance(value, str):
+                    fail(f"Stock row {row_no}: {label} must be text.")
+                record[key] = value
+                populated.add(key)
             records.append(record)
         if mode == "pending":
             if records or not empty(raw_date):
-                fail("Pending mode requires a blank date and no records; use Publish for real stock.")
-            return None, []
+                fail("Pending mode requires a blank date and no records; use Publish for actual stock.")
+            return None, [], []
         if not records:
-            fail("Publish requires at least one stock record; include zero quantities if out of stock.")
+            fail("Publish requires at least one medicine.")
         if isinstance(raw_date, datetime):
             verified = raw_date.date()
         elif isinstance(raw_date, date):
@@ -93,7 +113,9 @@ def read_stock(source, hospital=False):
         from zoneinfo import ZoneInfo
         if verified > datetime.now(ZoneInfo("Asia/Kolkata")).date():
             fail("Verification date cannot be in the future.")
-        return verified.isoformat(), records
+        public_columns = [{"key": key, "label": label}
+                          for _, key, label in columns if key in populated]
+        return verified.isoformat(), records, public_columns
     finally:
         book.close()
 
@@ -101,7 +123,7 @@ def read_stock(source, hospital=False):
 def main():
     source_js = (ROOT / "data.js").read_text(encoding="utf-8")
     hospital = bool(re.search(r"""pharmacyType\s*:\s*["']hospital["']""", source_js))
-    updated, records = read_stock(ROOT / "medicine-stock.xlsx", hospital)
+    updated, records, columns = read_stock(ROOT / "medicine-stock.xlsx", hospital)
     target = ROOT / "dist"
     if target.exists():
         shutil.rmtree(target)
@@ -116,6 +138,7 @@ def main():
         with (target / "data.js").open("a", encoding="utf-8") as out:
             out.write("\n// Generated from verified medicine-stock.xlsx by GitHub Actions.\n")
             out.write("window.PHARMACY_DATA.stock = " + json.dumps(records, ensure_ascii=True, allow_nan=False) + ";\n")
+            out.write("window.PHARMACY_DATA.stockColumns = " + json.dumps(columns, ensure_ascii=True) + ";\n")
             out.write("window.PHARMACY_DATA.lastUpdated = " + json.dumps(updated) + ";\n")
     # Content-addressed assets prevent browsers from using obsolete inventory.
     # The public index URL and static QR image remain unchanged.

@@ -7,7 +7,7 @@ window.PHARMACY_DATA = {
   phone: "9988331445", email: "shivpratap.sp2@gmail.com", hours: "24 × 7 (Open 24 hours)", pharmacyType: null,
   lastUpdated: null,
   stock: [],
-  sampleStock: []
+  stockColumns: []
 };
 // Verified stock fields: name, generic, manufacturer, strength, form, quantity, unit, ptr, ptc.
 // lastUpdated must be YYYY-MM-DD, the actual inventory verification date.
