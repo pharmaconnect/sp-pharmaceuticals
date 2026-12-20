@@ -18,3 +18,11 @@ body{font-size:14px}.hero h1{font-size:clamp(34px,4vw,57px)}.hero-main p{font-si
 @media(max-width:720px){.quick-contact{gap:8px;margin-top:14px}.contact-action{min-height:44px;padding:10px 13px}.hero-card{padding:18px}}
 @media(max-width:360px){.contact-action{gap:7px;padding-inline:10px;font-size:13px}}
 @media print{.quick-contact{display:none}}
+
+/* Inventory page controls */
+.stock-page-count{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#pageSizeControl,.page-jump{display:flex;gap:7px;align-items:center;font-weight:600}
+#pageSize,#pageNumber{min-height:36px;padding:5px 8px;min-width:57px}
+#pagination{gap:8px}#pagination .btn{min-height:36px;padding:7px 10px}
+#stockFoot{flex-basis:100%;font-size:12px}
+@media(max-width:720px){.stock-page-count{justify-content:space-between;width:100%;gap:8px}#pagination{width:100%;justify-content:space-between;flex-wrap:wrap}#pagination .btn{min-height:42px}#pageNumber,#pageSize{min-height:40px}}
