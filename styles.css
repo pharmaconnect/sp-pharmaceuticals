@@ -26,3 +26,80 @@ body{font-size:14px}.hero h1{font-size:clamp(34px,4vw,57px)}.hero-main p{font-si
 #pagination{gap:8px}#pagination .btn{min-height:36px;padding:7px 10px}
 #stockFoot{flex-basis:100%;font-size:12px}
 @media(max-width:720px){.stock-page-count{justify-content:space-between;width:100%;gap:8px}#pagination{width:100%;justify-content:space-between;flex-wrap:wrap}#pagination .btn{min-height:42px}#pageNumber,#pageSize{min-height:40px}}
+
+/* Compact site rhythm: important content above the fold */
+html{scroll-padding-top:82px}
+.topbar .wrap{min-height:30px}
+.nav{min-height:64px;gap:18px}
+.brand img{width:58px;height:43px}
+.nav a:not(.brand){padding-block:8px}
+.nav .nav-call{min-height:38px;padding:8px 14px}
+.hero-grid{gap:clamp(24px,4vw,56px);padding-block:30px 44px;grid-template-columns:1.25fr .85fr}
+.hero h1{font-size:clamp(34px,3.6vw,48px);margin:12px 0 14px;line-height:1.1}
+.hero-main p{font-size:15px;line-height:1.48;margin:0 0 16px;max-width:530px}
+.hero-location{margin-top:12px;font-size:13px}
+.actions{gap:9px}
+.hero .actions .btn{min-height:40px;padding:9px 14px}
+.hero-card{padding:17px;border-radius:16px}
+.hero-card-header{gap:12px;padding-bottom:12px}
+.hero-card-header img{width:72px;height:54px}
+.hero-card h2{font-size:19px}
+.hero-card .hero-row{padding:8px 0}
+.hero-card .hero-link{margin-top:10px;font-size:13px}
+.quick-contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:11px}
+.contact-action{min-height:46px;padding:8px 10px;gap:8px;border-radius:9px;font-size:13px}
+.contact-primary{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:8px;row-gap:0}
+.contact-primary svg{grid-row:1 / span 2}
+.contact-primary .action-number{font-size:11px;line-height:1.3}
+.shortcuts{gap:10px;margin-top:-20px}
+.shortcuts a{padding:11px 13px;gap:9px}
+.shortcuts .glyph{width:36px;height:36px;font-size:21px}
+.content{padding-block:12px 32px}
+.section{margin-top:26px}
+.heading{margin-bottom:12px;gap:10px}
+.heading h2{font-size:25px}
+.card{border-radius:13px}
+.stock-top{padding:14px 18px}
+.stats{padding:0 18px 13px;gap:9px}
+.stat{padding:10px 12px}
+.stat strong{font-size:24px;line-height:1.25}
+.filters{padding:0 18px 13px;gap:8px}
+.search input{padding:9px 0}
+th,td{padding:9px 14px}
+.stock-foot{padding:10px 18px;gap:8px}
+.price-notice{padding:9px 13px;margin-top:10px}
+.licence-grid{padding-inline:16px}
+.licence-grid>div{padding:14px 10px}
+.profile{padding:16px 19px;gap:18px}
+.photo{width:112px;height:124px}
+.photo img{width:112px;height:124px}
+.profile h3{margin:4px 0 12px}
+.contact-grid{gap:12px}
+.contact-card{padding:17px;gap:7px}
+.contact-card .glyph{width:36px;height:36px;font-size:21px}
+.contact-card h3{font-size:17px;margin:2px 0 0}
+.contact-card .contact-value{font-size:18px}
+footer{padding:19px 0}
+@media(max-width:1050px){.hero-grid{gap:26px}.brand img{width:52px;height:40px}}
+@media(max-width:720px){
+ html{scroll-padding-top:69px}.nav{min-height:58px;gap:12px}.brand img{width:48px;height:39px}
+ .hero-grid{grid-template-columns:1fr;gap:19px;padding-block:24px 34px}
+ .hero h1{font-size:clamp(31px,7.8vw,39px);margin:10px 0 12px}
+ .hero-main p{font-size:14px;margin-bottom:14px}
+ .hero-card{padding:14px}.hero-card-header img{width:65px;height:49px}
+ .hero-card .hero-row{padding:8px 0}
+ .quick-contact{margin-top:10px}.contact-action{min-height:46px}
+ .shortcuts{margin-top:-16px;gap:7px}.shortcuts a{padding:9px;gap:7px}
+ .shortcuts .glyph{width:30px;height:30px;font-size:19px}
+ .content{padding-block:8px 25px}.section{margin-top:22px}.heading{margin-bottom:10px}
+ .heading h2{font-size:22px}
+ .stock-top,.stats,.filters,.stock-foot{padding-inline:12px}
+ .stats{gap:6px}.stat{padding:8px}.stat strong{font-size:22px}
+ .table-scroll tr{padding:9px;gap:6px;margin-bottom:7px}
+ .table-scroll td{padding:2px 3px}
+ .licence-grid{padding-inline:8px}.licence-grid>div{padding:11px 9px}
+ .contact-card{padding:14px}
+ .profile{padding:14px;gap:13px}.photo{width:100px;height:112px;flex-shrink:0}
+ .photo img{width:100px;height:112px}
+}
+@media(max-width:360px){.contact-action{font-size:12px;padding-inline:8px;gap:5px}.contact-primary{column-gap:5px}.contact-primary .action-number{font-size:10px}.hero-card h2{font-size:17px}.shortcuts small{font-size:10px}}
