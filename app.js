@@ -1,78 +1,65 @@
 'use strict';
-const data=window.PHARMACY_DATA,$=id=>document.getElementById(id);
-const set=(id,v)=>{if(v!==null&&v!==undefined&&v!=='')$(id).textContent=v};
-// Translate interface text only; stock and identity values remain as uploaded.
-const hi={"Rows per page":"प्रति पृष्ठ रिकॉर्ड","Page":"पृष्ठ","Stock pagination":"स्टॉक पृष्ठ","Go to page":"पृष्ठ चुनें","Quick contact":"त्वरित संपर्क","Call now":"अभी कॉल करें","WhatsApp":"व्हाट्सऐप","Email":"ईमेल","Skip to content":"मुख्य सामग्री पर जाएँ","Open 24 hours · Every day":"24 घंटे खुला · हर दिन","Call 99883 31445":"कॉल करें 99883 31445","Siddharth Nagar, Uttar Pradesh":"सिद्धार्थ नगर, उत्तर प्रदेश","Home":"होम","Medicines":"दवाइयाँ","Licences":"लाइसेंस","Pharmacist":"फार्मासिस्ट","Contact":"संपर्क","Call pharmacy":"फार्मेसी को कॉल करें","OPEN 24/7":"24/7 खुला","Your local pharmacy,":"आपकी स्थानीय फार्मेसी,","always within reach.":"हमेशा आपके पास।","Find medicine stock information, pharmacy licences and contact details for S P Pharmaceuticals.":"S P Pharmaceuticals की दवाइयों का स्टॉक, फार्मेसी लाइसेंस और संपर्क विवरण देखें।","Find medicines":"दवाइयाँ खोजें","Get directions ↗":"रास्ता देखें ↗","Sadi Chauraha, Siddharth Nagar, Uttar Pradesh":"साड़ी चौराहा, सिद्धार्थ नगर, उत्तर प्रदेश","PHARMACY":"फार्मेसी","Opening hours":"खुलने का समय","24 hours, every day":"24 घंटे, हर दिन","Weekly medicine stock":"साप्ताहिक दवा स्टॉक","Update pending":"अपडेट बाकी है","Check the stock register":"स्टॉक सूची देखें","Search weekly inventory":"साप्ताहिक स्टॉक खोजें","Licence details":"लाइसेंस विवरण","Registration information":"पंजीकरण जानकारी","Professional details":"व्यावसायिक विवरण","Visit or call":"आएँ या कॉल करें","Contact & directions":"संपर्क और रास्ता","Medicine stock":"दवाइयों का स्टॉक","Search the pharmacy’s weekly published inventory.":"फार्मेसी की साप्ताहिक प्रकाशित स्टॉक सूची खोजें।","LAST UPDATED":"अंतिम अपडेट","Not yet published":"अभी प्रकाशित नहीं हुआ","Download CSV ↓":"CSV डाउनलोड करें ↓","All medicines":"सभी दवाइयाँ","In stock":"स्टॉक में","Out of stock":"स्टॉक में नहीं","All availability":"सभी उपलब्धता स्थितियाँ","Not specified":"निर्दिष्ट नहीं","Excel order":"Excel क्रम","Name A–Z":"नाम A–Z","Name Z–A":"नाम Z–A","Columns ▾":"कॉलम ▾","Reset":"रीसेट करें","No stock published yet":"अभी स्टॉक प्रकाशित नहीं हुआ","Weekly medicine stock will appear here once the pharmacy uploads its actual inventory.":"फार्मेसी के वास्तविक स्टॉक अपलोड करने पर साप्ताहिक सूची यहाँ दिखाई देगी।","Call pharmacy for availability":"उपलब्धता के लिए फार्मेसी को कॉल करें","0 records":"0 रिकॉर्ड","‹ Previous":"‹ पिछला","Next ›":"अगला ›","Stock is a weekly snapshot, not real-time availability.":"यह साप्ताहिक स्टॉक सूची है, वास्तविक समय की उपलब्धता नहीं।","Hospital or in-patient price disclosure applies if the pharmacy is classified as such. Pharmacy type is pending confirmation.":"अस्पताल या भर्ती मरीजों की फार्मेसी पर लागू होने पर मूल्य विवरण प्रकाशित किया जाता है। फार्मेसी के प्रकार की पुष्टि बाकी है।","Hospital/in-patient pharmacy: manufacturer, brand, generic name, PTR and PTC are published with stock.":"अस्पताल/भर्ती मरीजों की फार्मेसी: निर्माता, ब्रांड, जेनेरिक नाम, PTR और PTC स्टॉक के साथ प्रकाशित हैं।","Pharmacy licence information":"फार्मेसी लाइसेंस जानकारी","Registration and business details.":"पंजीकरण और व्यवसाय विवरण।","Verified by owner":"मालिक द्वारा सत्यापित","PHARMACY NAME":"फार्मेसी का नाम","LICENCE HOLDER":"लाइसेंस धारक","Pending information":"जानकारी बाकी है","DRUG LICENCE NO. 1":"औषधि लाइसेंस संख्या 1","DRUG LICENCE NO. 2":"औषधि लाइसेंस संख्या 2","REGISTERED ADDRESS":"पंजीकृत पता","Registered pharmacist":"पंजीकृत फार्मासिस्ट","Professional registration details.":"व्यावसायिक पंजीकरण विवरण।","Photo pending":"फोटो बाकी है","FULL NAME":"पूरा नाम","REGISTRATION NUMBER":"पंजीकरण संख्या","Contact & location":"संपर्क और स्थान","Speak with the pharmacy or plan your visit.":"फार्मेसी से बात करें या आने की योजना बनाएँ।","Call or email":"कॉल या ईमेल करें","Visit us":"हमारे यहाँ आएँ","Sadi Chauraha, Siddharth Nagar,":"साड़ी चौराहा, सिद्धार्थ नगर,","Uttar Pradesh, India":"उत्तर प्रदेश, भारत","Open Google Maps ↗":"Google Maps खोलें ↗","24 hours":"24 घंटे","24 × 7 (Open 24 hours)":"24 × 7 (24 घंटे खुला)","Every day of the week":"सप्ताह के हर दिन","Open 24/7":"24/7 खुला","Back to top ↑":"ऊपर जाएँ ↑","Directions":"रास्ता","Search medications…":"दवाइयाँ खोजें…","Search medicines":"दवाइयाँ खोजें","Filter availability":"उपलब्धता फ़िल्टर","Sort medicines":"दवाइयों का क्रम","Open menu":"मेनू खोलें","Close menu":"मेनू बंद करें","Main navigation":"मुख्य नेविगेशन","Quick links":"त्वरित लिंक","Registered pharmacist photograph":"पंजीकृत फार्मासिस्ट की फोटो","Published":"प्रकाशित","Review due":"अपडेट की समीक्षा बाकी है","No matching medicines":"कोई मिलती-जुलती दवा नहीं मिली","Try a different medicine name or reset the filters.":"दवा का दूसरा नाम खोजें या फ़िल्टर रीसेट करें।","Brand / medicine":"ब्रांड / दवा","Generic name":"जेनेरिक नाम","Manufacturer":"निर्माता","Strength":"दवा की शक्ति","Form":"दवा का रूप","Quantity":"मात्रा","Unit":"इकाई","PTR (INR)":"PTR (₹)","PTC (INR)":"PTC (₹)"};
-let lang='en';try{if(localStorage.getItem('pharmacy-language')==='hi')lang='hi'}catch{}
-const t=s=>lang==='hi'?(hi[s]??s):s;
-const originals=[];
-const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-while(walker.nextNode()){const node=walker.currentNode,raw=node.nodeValue,key=raw.trim();if(Object.hasOwn(hi,key))originals.push({node,raw,key})}
-const attrOriginals=[];document.querySelectorAll('[aria-label],[placeholder]').forEach(el=>{for(const name of ['aria-label','placeholder']){const value=el.getAttribute(name);if(value&&Object.hasOwn(hi,value))attrOriginals.push({el,name,value})}});
-const columnLabel=c=>lang==='hi'?(hi[c.label]??c.label):c.label;
-function applyLanguage(){
- document.documentElement.lang=lang;document.title=lang==='hi'?'S P Pharmaceuticals | फार्मेसी और दवाइयों का स्टॉक':'S P Pharmaceuticals | Pharmacy & Medicine Stock';
- for(const {node,raw,key} of originals)node.nodeValue=raw.replace(key,t(key));
- for(const {el,name,value} of attrOriginals)el.setAttribute(name,t(value));
- $('langEn').setAttribute('aria-pressed',String(lang==='en'));$('langHi').setAttribute('aria-pressed',String(lang==='hi'));
- menu.setAttribute('aria-label',t(menu.getAttribute('aria-expanded')==='true'?'Close menu':'Open menu'));
- $('holder').textContent=data.licenceHolder||t('Pending information');$('pharmacistName').textContent=data.pharmacist.name||t('Pending information');$('registration').textContent=data.pharmacist.registration||t('Pending information');$('hours').textContent=t(data.hours||'24 hours');
- const img=$('photo').querySelector('img');if(img)img.alt=t('Registered pharmacist photograph');
- if(hospital)set('priceInfo',t('Hospital/in-patient pharmacy: manufacturer, brand, generic name, PTR and PTC are published with stock.'));
- if(stockDate){const formatted=new Intl.DateTimeFormat(lang==='hi'?'hi-IN':'en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(stockDate);set('lastUpdated',formatted);set('stockStatus',t(stockFresh?'Published':'Review due'))}
- else{set('lastUpdated',t('Not yet published'));set('stockStatus',t('Update pending'))}
- for(const label of $('columnOptions').querySelectorAll('label')){const column=cols.find(c=>c.key===label.dataset.key);if(column)label.lastChild.nodeValue=columnLabel(column)}
- render();
-}
-function changeLanguage(value){lang=value;try{localStorage.setItem('pharmacy-language',value)}catch{}applyLanguage()}
-
-set('holder',data.licenceHolder);set('pharmacistName',data.pharmacist.name);set('registration',data.pharmacist.registration);set('hours',data.hours);
-if(data.pharmacist.photo){const img=document.createElement('img');img.alt=t('Registered pharmacist photograph');img.src=data.pharmacist.photo;img.onload=()=> $('photo').replaceChildren(img)}
-const menu=$('menu'),nav=$('navlinks');
-function closeMenu(){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',t('Open menu'));menu.textContent='☰';nav.classList.remove('open')}
-menu.addEventListener('click',()=>{if(menu.getAttribute('aria-expanded')==='true')return closeMenu();menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label',t('Close menu'));menu.textContent='×';nav.classList.add('open')});
-nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();$('columnPicker').open=false}});
-const sections=[...document.querySelectorAll('main section[id]')];
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}},{rootMargin:'-15% 0px -55% 0px'});sections.forEach(s=>observer.observe(s))}
-const stock=Array.isArray(data.stock)?data.stock:[], cols=Array.isArray(data.stockColumns)?data.stockColumns:[];
-const available=r=>typeof r.quantity==='number'?(r.quantity>0?'in':'out'):'unknown';
-const hasQuantity=cols.some(c=>c.key==='quantity'), nameKey=cols.find(c=>c.key==='name')?.key;
-const hospital=data.pharmacyType==='hospital';
-if(hospital)set('priceInfo','Hospital/in-patient pharmacy: manufacturer, brand, generic name, PTR and PTC are published with stock.');else if(data.pharmacyType==='retail')$('priceInfo').parentElement.hidden=true;
-$('filters').hidden=!stock.length;$('stockSummary').hidden=!stock.length||!hasQuantity;$('availability').hidden=!hasQuantity;$('download').disabled=!stock.length;
-let stockDate=null,stockFresh=false;
-if(data.lastUpdated&&/^\d{4}-\d{2}-\d{2}$/.test(data.lastUpdated)){
- const date=new Date(data.lastUpdated+'T00:00:00+05:30');
- if(!Number.isNaN(+date)){stockDate=date;const age=(Date.now()-date)/86400000;stockFresh=age>=0&&age<8;if(stockFresh)$('stockStatus').classList.replace('pending','current')}
-}
-set('totalCount',stock.length);set('inCount',stock.filter(r=>available(r)==='in').length);set('outCount',stock.filter(r=>available(r)==='out').length);
-const visible=new Set(cols.map(c=>c.key)), required=new Set(['name',...(hospital?['generic','manufacturer','ptr','ptc']:[])]);
-for(const c of cols){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=true;input.disabled=required.has(c.key);input.addEventListener('change',()=>{if(input.checked)visible.add(c.key);else visible.delete(c.key);page=1;render()});label.dataset.key=c.key;label.append(input,document.createTextNode(columnLabel(c)));$('columnOptions').append(label)}
-let pageSize=10,page=1,filtered=[];
+const d={name:'S P Pharmaceuticals',licence1:'UP55200000126',licence2:'UP55210000126',gstin:'09BLMPG0090A1ZH',address:'Sadi Chauraha, Siddharth Nagar, Uttar Pradesh',maps:'https://maps.app.goo.gl/XafYZ4HgBB1U3EmHA',whatsapp:'+91 9988331445',...window.PHARMACY_DATA},$=id=>document.getElementById(id);
+if(d.phone && /^\d{10}$/.test(d.phone))d.phone='+91 '+d.phone;
+let lang='en',page=1;try{if(localStorage.getItem('pharmacy-language')==='hi')lang='hi'}catch{}
+$('size').value=window.matchMedia('(max-width:760px)').matches?'10':'20';
+const tr=(en,hi)=>lang==='hi'?hi:en;
+const pending=()=>tr('Pending information','जानकारी बाकी है');
+const present=v=>v!==null&&v!==undefined&&v!=='';
+const records=Array.isArray(d.stock)?d.stock:[];
+const cols=(d.stockColumns||[]).filter(c=>records.some(r=>present(r[c.key])));
+const visible=new Set(cols.map(c=>c.key));
+const required=new Set(['name',...(d.pharmacyType==='hospital'?['generic','manufacturer','ptr','ptc']:[])]);
+let exportRows=[];
+const hiCols={name:'दवा / ब्रांड',generic:'जेनेरिक नाम',manufacturer:'निर्माता',strength:'स्ट्रेंथ',form:'प्रकार',quantity:'मात्रा',unit:'इकाई',ptr:'PTR (₹)',ptc:'PTC (₹)'};
+function el(tag,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n}
+function fields(id,entries){const node=$(id);node.replaceChildren();entries.forEach(([en,hi,v])=>{const row=el('div');row.append(el('dt',tr(en,hi)),el('dd',present(v)?v:pending()));node.append(row)})}
+function setOptions(id,labels){Array.from($(id).options).forEach((o,i)=>o.textContent=labels[i])}
+function columnOptions(){const box=$('columnOptions');box.replaceChildren();for(const c of cols){const label=el('label');const input=el('input');input.type='checkbox';input.checked=visible.has(c.key);input.disabled=required.has(c.key);input.addEventListener('change',()=>{if(input.checked)visible.add(c.key);else visible.delete(c.key);render()});label.append(input,el('span',lang==='hi'?(hiCols[c.key]||c.label):c.label));box.append(label)}}
 function render(){
- const q=$('search').value.trim().toLocaleLowerCase(),filter=$('availability').value,order=$('sort').value;
- filtered=stock.filter(r=>cols.some(c=>String(r[c.key]??'').toLocaleLowerCase().includes(q))&&(!hasQuantity||filter==='all'||available(r)===filter));
- if(order!=='original')filtered.sort((a,b)=>String(a[nameKey]??'').localeCompare(String(b[nameKey]??''),'en',{numeric:true})*(order==='za'?-1:1));
- const pages=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(page,pages);
- const shown=cols.filter(c=>visible.has(c.key));
- $('columns').replaceChildren();for(const c of shown){const th=document.createElement('th');th.scope='col';th.textContent=columnLabel(c);$('columns').append(th)}
- $('rows').replaceChildren();for(const r of filtered.slice((page-1)*pageSize,page*pageSize)){const tr=document.createElement('tr');for(const c of shown){const td=document.createElement('td');td.dataset.label=columnLabel(c);td.textContent=r[c.key]??'—';tr.append(td)}$('rows').append(tr)}
- $('tableWrap').hidden=!filtered.length;$('empty').hidden=!!filtered.length;$('pendingAction').hidden=!!stock.length;
- $('empty').querySelector('h3').textContent=t(stock.length?'No matching medicines':'No stock published yet');
- $('empty').querySelector('p').textContent=t(stock.length?'Try a different medicine name or reset the filters.':'Weekly medicine stock will appear here once the pharmacy uploads its actual inventory.');
- const start=filtered.length?(page-1)*pageSize+1:0,end=Math.min(page*pageSize,filtered.length);
- const countText=lang==='hi'?filtered.length+' में से '+start+'–'+end+' रिकॉर्ड':start+'–'+end+' of '+filtered.length+' records';
- set('count',countText+(filtered.length!==stock.length?(lang==='hi'?' (कुल '+stock.length+')':' ('+stock.length+' total)'):''));
- $('pageSizeControl').hidden=!stock.length;$('pagination').hidden=!filtered.length;
- const jump=$('pageNumber');if(jump.options.length!==pages){jump.replaceChildren();for(let i=1;i<=pages;i++){const option=document.createElement('option');option.value=String(i);option.textContent=String(i);jump.append(option)}}jump.value=String(page);
- set('pageTotal','/ '+pages);$('previous').disabled=page<=1;$('next').disabled=page>=pages;
- document.querySelectorAll('.stat').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))})
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-en]').forEach(n=>n.textContent=n.dataset[lang]);
+ $('search').placeholder=tr('Search medicine or brand','दवा या ब्रांड खोजें');
+ setOptions('availability',[tr('All availability','सभी उपलब्धता'),tr('In stock','स्टॉक में'),tr('Out of stock','स्टॉक में नहीं'),tr('Not reported','जानकारी नहीं')]);
+ setOptions('sort',[tr('Excel order','Excel क्रम'),tr('Name A–Z','नाम A–Z'),tr('Name Z–A','नाम Z–A')]);
+ $('availability').hidden=!cols.some(c=>c.key==='quantity');
+ $('date').textContent=d.lastUpdated?new Date(d.lastUpdated+'T00:00:00+05:30').toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):tr('Pending','बाकी है');
+ const q=$('search').value.trim().toLowerCase(),av=$('availability').value,sort=$('sort').value;
+ let filtered=records.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(q))&& (av==='all'||(av==='unknown'?!present(r.quantity):present(r.quantity)&&(av==='in'?r.quantity>0:r.quantity===0))));
+ if(sort!=='original')filtered.sort((a,b)=>String(a.name).localeCompare(String(b.name))*(sort==='az'?1:-1));
+ exportRows=filtered;const shown=cols.filter(c=>visible.has(c.key));$('stock-tools').hidden=!records.length;columnOptions();
+ const size=Number($('size').value),pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.min(page,pages);
+ $('count').textContent=filtered.length+' '+tr('records','रिकॉर्ड');
+ $('empty').hidden=filtered.length>0;$('tablebox').hidden=!filtered.length;$('pagination').hidden=!filtered.length;
+ $('empty-title').textContent=records.length?tr('No matching medicines','कोई मिलती दवा नहीं'):tr('Stock publication pending','स्टॉक प्रकाशन बाकी है');
+ $('empty-text').textContent=records.length?tr('Try a different search or filter.','अन्य खोज या फ़िल्टर का प्रयोग करें।'):tr("The pharmacy's verified medicine inventory has not been uploaded yet.",'फार्मेसी का सत्यापित स्टॉक अभी अपलोड नहीं हुआ है।');
+ const h=el('tr');shown.forEach(c=>{const x=el('th',lang==='hi'?(hiCols[c.key]||c.label):c.label);x.scope='col';h.append(x)});$('head').replaceChildren(h);
+ $('body').replaceChildren(...filtered.slice((page-1)*size,page*size).map(r=>{const row=el('tr');shown.forEach(c=>{const td=el('td',present(r[c.key])?String(r[c.key]):'—');td.dataset.label=lang==='hi'?(hiCols[c.key]||c.label):c.label;if(c.key==='quantity'){td.textContent='';const val=r[c.key];const known=present(val);const badge=el('span',known?(val>0?tr('In stock','स्टॉक में'):tr('Out of stock','स्टॉक में नहीं')):tr('Not reported','जानकारी नहीं'));badge.className='qty-status '+(known?(val>0?'available':'unavailable'):'unknown');const num=el('span',known?String(val):'—');num.className='qty-number';td.append(num,badge)}row.append(td)});return row}));
+ const jump=$('pageNumber');if(jump.options.length!==pages){jump.replaceChildren();for(let i=1;i<=pages;i++){const o=el('option',String(i));o.value=String(i);jump.append(o)}}jump.value=String(page);$('pageTotal').textContent='/ '+pages;$('prev').disabled=page<=1;$('next').disabled=page>=pages;
+ $('price-note').textContent=d.pharmacyType==='hospital'?tr('Hospital pharmacy: manufacturer, brand, generic name, PTR and PTC are required.','अस्पताल फार्मेसी: निर्माता, ब्रांड, जेनेरिक, PTR और PTC आवश्यक हैं।'):d.pharmacyType==='retail'?'':tr('Pharmacy type is pending confirmation; hospital price disclosure applies where required.','फार्मेसी के प्रकार की पुष्टि बाकी है।');
+ if(d.lastUpdated && Date.now()-Date.parse(d.lastUpdated+'T00:00:00+05:30')>8*86400000)$('price-note').textContent+=' '+tr('Stock is more than 7 days old; confirm availability directly.','स्टॉक 7 दिन से पुराना है; उपलब्धता की पुष्टि करें।');
+ fields('licence-fields', [['Pharmacy name','फार्मेसी नाम',d.name],['Licence holder','लाइसेंस धारक',d.licenceHolder],['Drug licence no. 1','दवा लाइसेंस संख्या 1',d.licence1],['Drug licence no. 2','दवा लाइसेंस संख्या 2',d.licence2],['GSTIN','जीएसटीआईएन',d.gstin],['Registered address','पंजीकृत पता',d.address]]);
+ fields('pharmacist-fields',[['Full name','पूरा नाम',d.pharmacist.name],['Registration number','पंजीकरण संख्या',d.pharmacist.registration]]);
+ if(d.pharmacist.photo){const img=el('img');img.src=d.pharmacist.photo;img.alt=d.pharmacist.name||'Pharmacist';$('photo').replaceChildren(img)}
+ $('hours').textContent=d.hours==='24 × 7 (Open 24 hours)'?tr('24 × 7','24 × 7'):(d.hours||pending());
+ const actions=$('contact-actions');actions.replaceChildren();
+ const contacts=[
+ [d.phone&&'tel:'+d.phone.replace(/\s/g,''),tr('Call','कॉल')+' · '+d.phone,'primary-action','M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5l2.8.6a2 2 0 0 1 1.8 2.1Z'],
+ [d.whatsapp&&'https://wa.me/'+d.whatsapp.replace(/\D/g,''),tr('WhatsApp','व्हाट्सऐप'),'whatsapp','M20.5 11.5a8.5 8.5 0 0 1-12.2 7.7L4 20l.8-4.3A8.5 8.5 0 1 1 20.5 11.5Z'],
+ [d.maps,tr('Directions','दिशा-निर्देश'),'directions','M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15'],
+ [d.email&&'mailto:'+d.email,d.email,'email-action','M3 5h18v14H3z M3 6l9 7 9-7']
+ ];
+ contacts.forEach(([url,label,cls,path])=>{if(!url)return;const a=el('a');a.href=url;a.className=cls;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',path);svg.append(p);a.append(svg,el('span',label));actions.append(a)});
+
 }
-function resetPage(){page=1;render()}
-$('search').addEventListener('input',resetPage);$('availability').addEventListener('change',resetPage);$('sort').addEventListener('change',resetPage);
-document.querySelectorAll('.stat').forEach(b=>b.addEventListener('click',()=>{$('availability').value=b.dataset.filter;resetPage()}));
-$('resetFilters').addEventListener('click',()=>{$('search').value='';$('availability').value='all';$('sort').value='original';cols.forEach(c=>visible.add(c.key));$('columnOptions').querySelectorAll('input').forEach(i=>i.checked=true);resetPage()});
-$('pageSize').addEventListener('change',()=>{pageSize=Number($('pageSize').value);resetPage()});$('pageNumber').addEventListener('change',()=>{page=Number($('pageNumber').value);render()});$('previous').addEventListener('click',()=>{page=Math.max(1,page-1);render()});$('next').addEventListener('click',()=>{page++;render()});
+['search','availability','sort','size'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{page=1;render()}));
+function movePage(delta){page+=delta;render();$('stock').scrollIntoView({block:'start'});}
+$('prev').onclick=()=>movePage(-1);$('next').onclick=()=>movePage(1);
+$('language').onclick=()=>{lang=lang==='en'?'hi':'en';try{localStorage.setItem('pharmacy-language',lang)}catch{}render()};$('menu').onclick=()=>{const open=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open))};$('nav').addEventListener('click',()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')});$('pageNumber').onchange=()=>{page=Number($('pageNumber').value);render();$('stock').scrollIntoView({block:'start'})};
+$('resetFilters').onclick=()=>{$('search').value='';$('availability').value='all';$('sort').value='original';cols.forEach(c=>visible.add(c.key));page=1;render()};
 const csvCell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};
-$('download').addEventListener('click',()=>{const shown=cols.filter(c=>visible.has(c.key)),lines=[shown.map(c=>csvCell(c.label)).join(','),...filtered.map(r=>shown.map(c=>csvCell(r[c.key])).join(','))];const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='sp-pharmaceuticals-stock-'+(data.lastUpdated||'pending')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
-$('langEn').addEventListener('click',()=>changeLanguage('en'));$('langHi').addEventListener('click',()=>changeLanguage('hi'));applyLanguage();
+$('download').onclick=()=>{const shown=cols.filter(c=>visible.has(c.key));const lines=[shown.map(c=>csvCell(c.label)).join(','),...exportRows.map(r=>shown.map(c=>csvCell(r[c.key])).join(','))];const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='sp-pharmaceuticals-stock-'+(d.lastUpdated||'pending')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('columnPicker').open=false;$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}});
+render();
+
