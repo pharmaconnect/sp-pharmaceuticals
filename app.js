@@ -18,7 +18,7 @@ function applyLanguage(){
  menu.setAttribute('aria-label',t(menu.getAttribute('aria-expanded')==='true'?'Close menu':'Open menu'));
  $('holder').textContent=data.licenceHolder||t('Pending information');$('pharmacistName').textContent=data.pharmacist.name||t('Pending information');$('registration').textContent=data.pharmacist.registration||t('Pending information');$('hours').textContent=t(data.hours||'24 hours');
  const img=$('photo').querySelector('img');if(img)img.alt=t('Registered pharmacist photograph');
- if(stockDate){const formatted=new Intl.DateTimeFormat(lang==='hi'?'hi-IN':'en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(stockDate);set('lastUpdated',formatted);set('stockStatus',t(stockFresh?'Published':'Review due'))}
+ if(stockDate){const formatted=new Intl.DateTimeFormat(lang==='hi'?'hi-IN':'en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(stockDate);set('lastUpdated',formatted);const verified=data.stockVerifiedDate?new Date(data.stockVerifiedDate+'T00:00:00+05:30'):stockDate;$('lastUpdated').title=(lang==='hi'?'स्टॉक रिपोर्ट की तारीख: ':'Stock report date: ')+new Intl.DateTimeFormat(lang==='hi'?'hi-IN':'en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}).format(verified);set('stockStatus',t(stockFresh?'Published':'Review due'))}
  else{set('lastUpdated',t('Not yet published'));set('stockStatus',t('Update pending'))}
  for(const label of $('columnOptions').querySelectorAll('label')){const column=cols.find(c=>c.key===label.dataset.key);if(column)label.lastChild.nodeValue=columnLabel(column)}
  render();
@@ -41,7 +41,7 @@ $('filters').hidden=!stock.length;$('stockSummary').hidden=!stock.length||!hasQu
 let stockDate=null,stockFresh=false;
 if(data.lastUpdated&&/^\d{4}-\d{2}-\d{2}$/.test(data.lastUpdated)){
  const date=new Date(data.lastUpdated+'T00:00:00+05:30');
- if(!Number.isNaN(+date)){stockDate=date;const age=(Date.now()-date)/86400000;stockFresh=age>=0&&age<8;if(stockFresh)$('stockStatus').classList.replace('pending','current')}
+ if(!Number.isNaN(+date)){stockDate=date;const verified=new Date((data.stockVerifiedDate||data.lastUpdated)+'T00:00:00+05:30');const age=(Date.now()-verified)/86400000;stockFresh=age>=0&&age<8;if(stockFresh)$('stockStatus').classList.replace('pending','current')}
 }
 set('totalCount',stock.length);set('inCount',stock.filter(r=>available(r)==='in').length);set('outCount',stock.filter(r=>available(r)==='out').length);
 const visible=new Set(cols.map(c=>c.key)), required=new Set(['name',...(hospital?['generic','manufacturer','ptr','ptc']:[])]);
@@ -74,3 +74,4 @@ $('pageSize').addEventListener('change',()=>{pageSize=Number($('pageSize').value
 const csvCell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};
 $('download').addEventListener('click',()=>{const shown=cols.filter(c=>visible.has(c.key)),lines=[shown.map(c=>csvCell(c.label)).join(','),...filtered.map(r=>shown.map(c=>csvCell(r[c.key])).join(','))];const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='sp-pharmaceuticals-stock-'+(data.lastUpdated||'pending')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('langEn').addEventListener('click',()=>changeLanguage('en'));$('langHi').addEventListener('click',()=>changeLanguage('hi'));applyLanguage();
+
