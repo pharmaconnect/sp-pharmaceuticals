@@ -11,9 +11,9 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent
 HEADERS = ("Brand / medicine", "Generic name", "Manufacturer", "Strength",
-           "Form", "Quantity", "Unit", "PTR (INR)", "PTC (INR)")
+           "Form", "Quantity", "Unit", "PTR (INR)", "PTC (INR)", "MRP")
 KEYS = ("name", "generic", "manufacturer", "strength", "form", "quantity",
-        "unit", "ptr", "ptc")
+        "unit", "ptr", "ptc", "mrp")
 
 
 def fail(message):
@@ -53,7 +53,7 @@ def read_stock(source, hospital=False):
             fail("Workbook exceeds the maximum 40 columns.")
         known = dict(zip(HEADERS, KEYS))
         aliases = {"Medicine name": "name", "Brand": "name", "Medicine": "name",
-                   "PTR": "ptr", "PTC": "ptc"}
+                   "PTR": "ptr", "PTC": "ptc", "MRP (INR)": "mrp"}
         known.update(aliases)
         header_cells = next(stock.iter_rows(min_row=5, max_row=5, min_col=2))
         columns = []
@@ -88,7 +88,7 @@ def read_stock(source, hospital=False):
                     if key in required:
                         fail(f"Stock row {row_no}: {label} is required.")
                     continue
-                if key in ("quantity", "ptr", "ptc"):
+                if key in ("quantity", "ptr", "ptc", "mrp"):
                     value = number(value, f"Stock row {row_no}: {label}")
                 elif not isinstance(value, str):
                     fail(f"Stock row {row_no}: {label} must be text.")
