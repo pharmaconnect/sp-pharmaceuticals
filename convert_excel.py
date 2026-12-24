@@ -5,6 +5,7 @@ import math
 import re
 import shutil
 import sys
+import subprocess
 from datetime import date, datetime
 from pathlib import Path
 from openpyxl import load_workbook
@@ -120,6 +121,22 @@ def read_stock(source, hospital=False):
         book.close()
 
 
+def stock_publication_date(verified):
+    """Read the last inventory upload date, not the date of unrelated UI builds."""
+    from zoneinfo import ZoneInfo
+    try:
+        stamp = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cI", "--", "medicine-stock.xlsx"],
+            cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        if stamp:
+            uploaded = datetime.fromisoformat(stamp).astimezone(ZoneInfo("Asia/Kolkata")).date()
+            return uploaded.isoformat()
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        pass
+    return verified
+
+
 def main():
     source_js = (ROOT / "data.js").read_text(encoding="utf-8")
     # Ignore explanatory comment lines when checking the pharmacy type.
@@ -141,7 +158,8 @@ def main():
             out.write("\n// Generated from verified medicine-stock.xlsx by GitHub Actions.\n")
             out.write("window.PHARMACY_DATA.stock = " + json.dumps(records, ensure_ascii=True, allow_nan=False) + ";\n")
             out.write("window.PHARMACY_DATA.stockColumns = " + json.dumps(columns, ensure_ascii=True) + ";\n")
-            out.write("window.PHARMACY_DATA.lastUpdated = " + json.dumps(updated) + ";\n")
+            out.write("window.PHARMACY_DATA.stockVerifiedDate = " + json.dumps(updated) + ";\n")
+            out.write("window.PHARMACY_DATA.lastUpdated = " + json.dumps(stock_publication_date(updated)) + ";\n")
     # Content-addressed assets prevent browsers from using obsolete inventory.
     # The public index URL and static QR image remain unchanged.
     index = target / "index.html"
@@ -162,3 +180,4 @@ if __name__ == "__main__":
     except Exception as exc:
         print(f"Stock validation failed: {exc}", file=sys.stderr)
         sys.exit(1)
+
